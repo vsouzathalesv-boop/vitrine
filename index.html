@@ -76,7 +76,29 @@ let selected="Todos";
 const cats=["Todos","Beleza","Comida","Serviços","Lojas","Tecnologia","Casa","Outros"];
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem("vitrine_items",JSON.stringify(items))}
-function renderCats(){$("categories").innerHTML=cats.map(c=>`<button class="cat ${selected===c?"active":""}" data-cat="${c}">${c}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{selected=b.dataset.cat;render()})}
+async function carregarAnuncios(){
+  const {data,error}=await db
+    .from("anuncios")
+    .select("*")
+    .order("criado_em",{ascending:false});
+
+  if(error){
+    console.error(error);
+    alert("Não foi possível carregar os anúncios.");
+    return;
+  }
+
+  items=data.map(x=>({
+    name:x.nome,
+    category:x.categoria,
+    location:x.localizacao,
+    description:x.descricao||"",
+    phone:x.telefone,
+    emoji:x.emoji||"🏪"
+  }));
+
+  render();
+}function renderCats(){$("categories").innerHTML=cats.map(c=>`<button class="cat ${selected===c?"active":""}" data-cat="${c}">${c}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{selected=b.dataset.cat;render()})}
 function render(){
 renderCats();let q=$("search").value.trim().toLowerCase();
 let shown=items.filter(x=>(selected==="Todos"||x.category===selected)&&[x.name,x.category,x.location,x.description].join(" ").toLowerCase().includes(q));
