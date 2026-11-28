@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>VITRINE — negócios da sua região</title>
+<style>
+:root{--bg:#f5f7fb;--ink:#172033;--muted:#667085;--brand:#5b5ce2;--line:#e7eaf1;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#171a36,#4546b8);color:white;padding:24px 18px 28px}
+.wrap{max-width:980px;margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:900;font-size:22px;letter-spacing:1.5px}.pill{font-size:12px;background:#ffffff20;border:1px solid #ffffff40;padding:6px 10px;border-radius:30px}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:28px 0 8px}header p{color:#e4e5ff;margin:0 0 20px}
+.search{display:flex;gap:8px;background:white;border-radius:14px;padding:7px;max-width:650px}.search input{flex:1;min-width:0;border:0;outline:0;padding:10px;font-size:15px}
+button{border:0;border-radius:11px;padding:11px 15px;background:var(--brand);color:white;font-weight:700;cursor:pointer}button.secondary{background:#eef0ff;color:#4142b8}
+main{padding:22px 16px 90px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h2{font-size:20px;margin:22px 0 12px}.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 10px}
+.cat{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);border-radius:30px;padding:9px 13px}.cat.active{background:#e9eaff;color:#3d3eb5;border-color:#c9caff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 5px 20px #17203308}
+.emoji{font-size:30px}.tag{font-size:11px;color:#4a4bbd;background:#eeeeff;border-radius:30px;padding:5px 8px;display:inline-block}
+.card h3{margin:10px 0 4px}.muted{color:var(--muted);font-size:13px}.card p{font-size:14px;line-height:1.45}
+.card a{display:inline-block;text-decoration:none;color:white;background:#16865b;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.empty{padding:28px;text-align:center;color:var(--muted);background:white;border:1px dashed #ccd2df;border-radius:16px}
+dialog{border:0;border-radius:18px;padding:0;width:min(92vw,480px);box-shadow:0 20px 80px #0004}dialog::backdrop{background:#10162999}
+.modal{padding:20px}.modal h2{margin:0 0 15px}.field{display:block;margin:12px 0}.field span{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #d9deea;border-radius:10px;padding:11px;font:inherit;background:white}.field textarea{min-height:75px}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.foot{text-align:center;color:#7b8495;font-size:12px;margin-top:28px}
+@media(max-width:520px){header{padding-top:18px}.search{flex-wrap:wrap}.search button{width:100%}.toolbar button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><div class="logo">✦ VITRINE</div><span class="pill">PROJETO EM TESTE</span></nav>
+<h1>Descubra o que existe<br>perto de você.</h1>
+<p>Encontre negócios, profissionais e serviços da sua região.</p>
+<div class="search"><input id="search" placeholder="Buscar loja, serviço ou profissional..." aria-label="Buscar"><button id="searchBtn">Buscar</button></div>
+</div></header>
+<main class="wrap">
+<div class="toolbar"><div><strong id="resultCount">Explore a Vitrine</strong><div class="muted">Uma vitrine digital para negócios locais.</div></div><button id="openForm">+ Anunciar negócio</button></div>
+<h2>Categorias</h2>
+<div class="categories" id="categories"></div>
+<h2>Negócios em destaque</h2>
+<div class="grid" id="listings"></div>
+<p class="foot">VITRINE • Protótipo inicial. Os anúncios ficam salvos apenas neste aparelho/navegador.</p>
+</main>
+<dialog id="formDialog"><form class="modal" id="listingForm">
+<h2>Divulgue seu negócio</h2>
+<label class="field"><span>Nome do negócio *</span><input name="name" required maxlength="55" placeholder="Ex.: Barbearia do João"></label>
+<label class="field"><span>Categoria *</span><select name="category" required><option value="">Escolha</option><option>Beleza</option><option>Comida</option><option>Serviços</option><option>Lojas</option><option>Tecnologia</option><option>Casa</option><option>Outros</option></select></label>
+<label class="field"><span>Cidade / bairro *</span><input name="location" required maxlength="60" placeholder="Ex.: Centro, sua cidade"></label>
+<label class="field"><span>Descrição</span><textarea name="description" maxlength="180" placeholder="O que você oferece?"></textarea></label>
+<label class="field"><span>WhatsApp com DDD *</span><input name="phone" required inputmode="tel" placeholder="Ex.: 5591999999999"></label>
+<div class="actions"><button type="button" class="secondary" id="closeForm">Cancelar</button><button type="submit">Publicar anúncio</button></div>
+<p class="muted">Protótipo: não envia dados para a internet. Não informe dados sensíveis.</p>
+</form></dialog>
+<script>
+const defaults=[
+{name:"Café da Praça",category:"Comida",location:"Sua cidade",description:"Café, lanches e um lugar para encontrar os amigos.",phone:"",emoji:"☕"},
+{name:"Studio Bella",category:"Beleza",location:"Sua cidade",description:"Cuidados pessoais e atendimento com hora marcada.",phone:"",emoji:"💇"},
+{name:"Conserta Já",category:"Serviços",location:"Sua cidade",description:"Pequenos reparos e manutenção para sua casa.",phone:"",emoji:"🛠️"}
+];
+let items=JSON.parse(localStorage.getItem("vitrine_items")||"null")||defaults;
+let selected="Todos";
+const cats=["Todos","Beleza","Comida","Serviços","Lojas","Tecnologia","Casa","Outros"];
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("vitrine_items",JSON.stringify(items))}
+function renderCats(){$("categories").innerHTML=cats.map(c=>`<button class="cat ${selected===c?"active":""}" data-cat="${c}">${c}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{selected=b.dataset.cat;render()})}
+function render(){
+renderCats();let q=$("search").value.trim().toLowerCase();
+let shown=items.filter(x=>(selected==="Todos"||x.category===selected)&&[x.name,x.category,x.location,x.description].join(" ").toLowerCase().includes(q));
+$("resultCount").textContent=`${shown.length} ${shown.length===1?"negócio encontrado":"negócios encontrados"}`;
+$("listings").innerHTML=shown.length?shown.map((x,i)=>`<article class="card"><div class="emoji">${x.emoji||"🏪"}</div><span class="tag">${x.category}</span><h3>${escapeHtml(x.name)}</h3><div class="muted">📍 ${escapeHtml(x.location)}</div><p>${escapeHtml(x.description||"Entre em contato para saber mais.")}</p>${x.phone?`<a target="_blank" rel="noopener" href="https://wa.me/${x.phone.replace(/\D/g,"")}">Conversar no WhatsApp</a>`:"<span class='muted'>Contato de demonstração não configurado</span>"}</article>`).join(""):`<div class="empty">Nenhum anúncio encontrado.<br>Que tal divulgar o primeiro negócio?</div>`;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("searchBtn").onclick=render;$("search").addEventListener("input",render);
+$("openForm").onclick=()=>$("formDialog").showModal();$("closeForm").onclick=()=>$("formDialog").close();
+$("listingForm").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);let phone=String(f.get("phone")).replace(/\D/g,"");if(phone.length<10||phone.length>13){alert("Confira o número com DDD e código do país.");return}
+let category=f.get("category");let emojis={"Beleza":"💇","Comida":"🍔","Serviços":"🛠️","Lojas":"🛍️","Tecnologia":"💻","Casa":"🏠","Outros":"⭐"};
+items.unshift({name:f.get("name").trim(),category,location:f.get("location").trim(),description:f.get("description").trim(),phone,emoji:emojis[category]||"⭐"});save();e.target.reset();$("formDialog").close();selected="Todos";$("search").value="";render();window.scrollTo({top:0,behavior:"smooth"})};
+render();
+</script>
+</body></html>
