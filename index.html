@@ -57,6 +57,15 @@ dialog{border:0;border-radius:18px;padding:0;width:min(92vw,480px);box-shadow:0 
 <p class="muted">Protótipo: não envia dados para a internet. Não informe dados sensíveis.</p>
 </form></dialog>
 <script>
+const SUPABASE_URL = "https://rswgcgwdhyflkwdvszrm.supabase.co";
+
+const SUPABASE_ANON_KEY = sb_publishable_rgZo6TPCAMYh816qcV9aVQ_dHdk5YFo
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
 const defaults=[
 {name:"Café da Praça",category:"Comida",location:"Sua cidade",description:"Café, lanches e um lugar para encontrar os amigos.",phone:"",emoji:"☕"},
 {name:"Studio Bella",category:"Beleza",location:"Sua cidade",description:"Cuidados pessoais e atendimento com hora marcada.",phone:"",emoji:"💇"},
