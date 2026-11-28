@@ -108,7 +108,55 @@ $("listings").innerHTML=shown.length?shown.map((x,i)=>`<article class="card"><di
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("searchBtn").onclick=render;$("search").addEventListener("input",render);
 $("openForm").onclick=()=>$("formDialog").showModal();$("closeForm").onclick=()=>$("formDialog").close();
-$("listingForm").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);let phone=String(f.get("phone")).replace(/\D/g,"");if(phone.length<10||phone.length>13){alert("Confira o número com DDD e código do país.");return}
+$("listingForm").onsubmit=async e=>{
+  e.preventDefault();
+
+  let f=new FormData(e.target);
+  let phone=String(f.get("phone")).replace(/\D/g,"");
+
+  if(phone.length<10||phone.length>13){
+    alert("Confira o número com DDD e código do país.");
+    return;
+  }
+
+  let category=f.get("category");
+
+  let emojis={
+    "Beleza":"💇",
+    "Comida":"🍔",
+    "Serviços":"🛠️",
+    "Lojas":"🛍️",
+    "Tecnologia":"💻",
+    "Casa":"🏠",
+    "Outros":"⭐"
+  };
+
+  const novoAnuncio={
+    nome:f.get("name").trim(),
+    categoria:category,
+    localizacao:f.get("location").trim(),
+    descricao:f.get("description").trim(),
+    telefone:phone,
+    emoji:emojis[category]||"⭐"
+  };
+
+  const {error}=await db.from("anuncios").insert([novoAnuncio]);
+
+  if(error){
+    console.error(error);
+    alert("Não foi possível publicar o anúncio: "+error.message);
+    return;
+  }
+
+  e.target.reset();
+  $("formDialog").close();
+  selected="Todos";
+  $("search").value="";
+
+  await carregarAnuncios();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+};e.preventDefault();let f=new FormData(e.target);let phone=String(f.get("phone")).replace(/\D/g,"");if(phone.length<10||phone.length>13){alert("Confira o número com DDD e código do país.");return}
 let category=f.get("category");let emojis={"Beleza":"💇","Comida":"🍔","Serviços":"🛠️","Lojas":"🛍️","Tecnologia":"💻","Casa":"🏠","Outros":"⭐"};
 items.unshift({name:f.get("name").trim(),category,location:f.get("location").trim(),description:f.get("description").trim(),phone,emoji:emojis[category]||"⭐"});save();e.target.reset();$("formDialog").close();selected="Todos";$("search").value="";render();window.scrollTo({top:0,behavior:"smooth"})};
 render();
