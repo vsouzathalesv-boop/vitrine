@@ -156,9 +156,7 @@ $("listingForm").onsubmit=async e=>{
   await carregarAnuncios();
 
   window.scrollTo({top:0,behavior:"smooth"});
-};e.preventDefault();let f=new FormData(e.target);let phone=String(f.get("phone")).replace(/\D/g,"");if(phone.length<10||phone.length>13){alert("Confira o número com DDD e código do país.");return}
-let category=f.get("category");let emojis={"Beleza":"💇","Comida":"🍔","Serviços":"🛠️","Lojas":"🛍️","Tecnologia":"💻","Casa":"🏠","Outros":"⭐"};
-items.unshift({name:f.get("name").trim(),category,location:f.get("location").trim(),description:f.get("description").trim(),phone,emoji:emojis[category]||"⭐"});save();e.target.reset();$("formDialog").close();selected="Todos";$("search").value="";render();window.scrollTo({top:0,behavior:"smooth"})};
+};
 carregarAnuncios();
 </script>
 </body></html>
